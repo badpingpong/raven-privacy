@@ -45,7 +45,7 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <tr><td data-l="資料">新增的單字、片語與新增方式</td><td data-l="蒐集時機">在 App 中逐一新增時。從檔案新增時只記錄數量，整組新增內建單字集時不記錄</td><td data-l="用途">找出 Raven 辭典缺少的單字、片語，了解每月的使用情形</td></tr>
 <tr><td data-l="資料">目標考試與分數、變更的日期時間</td><td data-l="蒐集時機">變更目標時</td><td data-l="用途">了解大家用什麼目標學習</td></tr>
 <tr><td data-l="資料">製作例句、語音、意思的數量</td><td data-l="蒐集時機">使用各項功能時</td><td data-l="用途">計算每月上限，了解每月的使用情形</td></tr>
-<tr><td data-l="資料">功能許願的投票與內容</td><td data-l="蒐集時機">投票或送出時</td><td data-l="用途">作為改善 Raven 的參考</td></tr>
+<tr><td data-l="資料">建議與問題回報的內容，以及功能投票</td><td data-l="蒐集時機">送出或投票時</td><td data-l="用途">作為改善 Raven 的參考、修正問題</td></tr>
 <tr><td data-l="資料">初次使用的進度（進行到哪個階段與日期時間）</td><td data-l="蒐集時機">「用於改善的紀錄」為 ON 時。從第一個畫面按下「開始」，到完成第一次測驗為止</td><td data-l="用途">找出不容易理解的地方</td></tr>
 <tr><td data-l="資料">字彙力診斷的結果（日期時間、App 語言、推估的程度、出現的單字、片語與是否答對）</td><td data-l="蒐集時機">「用於改善的紀錄」為 ON，且完成診斷時</td><td data-l="用途">調查各程度認識的單字、片語，調整診斷的難度</td></tr>
 <tr><td data-l="資料">錯誤紀錄（錯誤內容、前一個操作的名稱、機型、作業系統與 App 的版本）</td><td data-l="蒐集時機">「用於改善的紀錄」為 ON，且 App 發生錯誤時。伺服器的錯誤不受此設定影響，一律記錄</td><td data-l="用途">修正問題</td></tr>
@@ -70,7 +70,7 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <tr><td data-l="對象">Supabase（新加坡與美國，資料庫位於日本東京）</td><td data-l="提供的內容">第 2 節表格中，錯誤紀錄以外的全部資料</td><td data-l="目的">登入、儲存資料、伺服器處理</td></tr>
 <tr><td data-l="對象">Anthropic（美國）</td><td data-l="提供的內容">單字、片語、詞性、意思、目標考試與分數</td><td data-l="目的">以 AI 製作例句，以及辭典沒有的意思與音標</td></tr>
 <tr><td data-l="對象">Google（美國，Google Cloud）</td><td data-l="提供的內容">要朗讀的例句與翻譯</td><td data-l="目的">製作語音</td></tr>
-<tr><td data-l="對象">Google（美國，Gmail）</td><td data-l="提供的內容">電子郵件地址、驗證碼</td><td data-l="目的">寄送登入郵件</td></tr>
+<tr><td data-l="對象">Resend（美國的 Plus Five Five, Inc.，由東京寄出）</td><td data-l="提供的內容">電子郵件地址、驗證碼</td><td data-l="目的">寄送登入郵件</td></tr>
 <tr><td data-l="對象">Sentry（美國的 Functional Software, Inc.，儲存於德國）</td><td data-l="提供的內容">錯誤紀錄</td><td data-l="目的">找出問題</td></tr>
 <tr><td data-l="對象">Free Dictionary API（dictionaryapi.dev，未公開營運者所在國家）</td><td data-l="提供的內容">要查詢的英文單字</td><td data-l="目的">顯示英文說明</td></tr>
 <tr><td data-l="對象">Hugging Face（美國）</td><td data-l="提供的內容">僅通訊所需的資料</td><td data-l="目的">下載日文語音檔案</td></tr>
@@ -78,7 +78,7 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <ul>
 <li><strong>Anthropic 與 Google Cloud：</strong> 資料由 Raven 的伺服器傳送，不會提供電子郵件地址與使用者編號。第一次在 App 中製作例句前，會詢問一次是否可以傳送。在你允許之前，App 不會傳送給 AI。Anthropic 的條款規定，不會將收到的內容用於訓練 AI。</li>
 <li><strong>Free Dictionary API：</strong> 只從 Raven 的伺服器傳送要查詢的英文單字，不會提供使用者的 IP 位址。用於輸入 Raven 辭典沒有的英文單字時，以及開啟單字、片語的英文說明時。</li>
-<li><strong>對方如何保護資料：</strong> 我們與 Supabase、Anthropic、Google Cloud、Sentry 之間訂有資料處理契約，規定只能為了 Raven 處理收到的資料，並妥善保護。契約要求的保護水準與本政策相同或更高。Gmail 的處理方式依照 Google 的隱私權政策。</li>
+<li><strong>對方如何保護資料：</strong> 我們與 Supabase、Anthropic、Google Cloud、Resend、Sentry 之間訂有資料處理契約，規定只能為了 Raven 處理收到的資料，並妥善保護。契約要求的保護水準與本政策相同或更高。</li>
 </ul>
 <h2 id="s5">5. 在國外的處理與安全措施</h2>
 <p>資料庫位於日本（東京）。第 4 節的對象是外國的公司或服務，因此資料也會在美國、新加坡、德國等國家處理。Supabase 會將運作紀錄儲存在歐盟，並可能為了支援等目的從國外查看資料。</p>

@@ -45,7 +45,7 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <tr><td data-l="情報">追加した単熟語と、追加のしかた</td><td data-l="集めるとき">アプリで単熟語を1つずつ追加したとき。ファイルからの追加は数だけを記録し、プリセットをまるごと追加したときは記録しない</td><td data-l="使いみち">Ravenの辞書に足りない単熟語を調べる、月ごとの使われ方を見る</td></tr>
 <tr><td data-l="情報">目標の試験とスコア、変えた日時</td><td data-l="集めるとき">目標を変えたとき</td><td data-l="使いみち">どんな目標で使われているかを調べる</td></tr>
 <tr><td data-l="情報">例文、音声、意味を作った量</td><td data-l="集めるとき">それぞれを使ったとき</td><td data-l="使いみち">月ごとの上限を数える、月ごとの使われ方を見る</td></tr>
-<tr><td data-l="情報">機能リクエストの投票と文</td><td data-l="集めるとき">投票や送信をしたとき</td><td data-l="使いみち">Ravenの改善の参考にする</td></tr>
+<tr><td data-l="情報">要望・不具合報告の文と、機能への投票</td><td data-l="集めるとき">送信や投票をしたとき</td><td data-l="使いみち">Ravenの改善の参考にする、不具合を直す</td></tr>
 <tr><td data-l="情報">初めて使うときの進みぐあい（どの段階まで進んだかと日時）</td><td data-l="集めるとき">「改善のための記録」がONのとき。最初の画面で「はじめる」を押してから、最初のクイズを終えるまで</td><td data-l="使いみち">分かりにくい所を見つける</td></tr>
 <tr><td data-l="情報">語彙力診断の結果（日時、アプリの言語、推定したレベル、出た単熟語と正解かどうか）</td><td data-l="集めるとき">「改善のための記録」がONのときに、診断を終えたとき</td><td data-l="使いみち">レベルごとに知っている単熟語を調べ、診断の難しさを直す</td></tr>
 <tr><td data-l="情報">エラーの記録（エラーの内容、直前の操作の名前、機種、OSとアプリのバージョン）</td><td data-l="集めるとき">「改善のための記録」がONのときに、アプリでエラーが起きたとき。サーバーのエラーは、この設定に関係なく記録する</td><td data-l="使いみち">不具合を直す</td></tr>
@@ -70,7 +70,7 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <tr><td data-l="相手">Supabase（シンガポールとアメリカ、データベースは日本の東京）</td><td data-l="渡すもの">2の表のうち、エラーの記録を除くすべて</td><td data-l="何のため">ログイン、データの保存、サーバーの処理</td></tr>
 <tr><td data-l="相手">Anthropic（アメリカ）</td><td data-l="渡すもの">単熟語、品詞、意味、目標の試験とスコア</td><td data-l="何のため">AIで例文と、辞書にない意味や発音記号を作る</td></tr>
 <tr><td data-l="相手">Google（アメリカ、Google Cloud）</td><td data-l="渡すもの">読み上げる例文とその訳</td><td data-l="何のため">音声を作る</td></tr>
-<tr><td data-l="相手">Google（アメリカ、Gmail）</td><td data-l="渡すもの">メールアドレス、確認コード</td><td data-l="何のため">ログインのメールを送る</td></tr>
+<tr><td data-l="相手">Resend（アメリカのPlus Five Five, Inc.、送信は東京から）</td><td data-l="渡すもの">メールアドレス、確認コード</td><td data-l="何のため">ログインのメールを送る</td></tr>
 <tr><td data-l="相手">Sentry（アメリカのFunctional Software, Inc.、保存先はドイツ）</td><td data-l="渡すもの">エラーの記録</td><td data-l="何のため">不具合を見つける</td></tr>
 <tr><td data-l="相手">Free Dictionary API（dictionaryapi.dev、運営者の国は公表されていません）</td><td data-l="渡すもの">調べる英単語</td><td data-l="何のため">英語の説明を表示する</td></tr>
 <tr><td data-l="相手">Hugging Face（アメリカ）</td><td data-l="渡すもの">通信に必要な情報だけ</td><td data-l="何のため">日本語の声のファイルをダウンロードする</td></tr>
@@ -78,7 +78,7 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <ul>
 <li><strong>AnthropicとGoogle Cloud:</strong> 情報はRavenのサーバーから送ります。メールアドレスと利用者番号は渡しません。アプリで初めて例文を作る前に、送ってよいかを一度聞きます。許可するまで、アプリからAIに送ることはありません。Anthropicは、受け取った内容をAIの学習に使わないと規約で定めています。</li>
 <li><strong>Free Dictionary API:</strong> 調べる英単語だけを、Ravenのサーバーから送ります。利用者のIPアドレスは渡しません。Ravenの辞書にない英単語を入力したときと、単熟語の英語の説明を開いたときに使います。</li>
-<li><strong>渡した先での守り方:</strong> Supabase、Anthropic、Google Cloud、Sentryとは、受け取った情報をRavenのためだけに扱い、安全に守ることを定めた取り決め（データ処理の契約）があります。このポリシーと同じか、それ以上の水準で情報を守ることを求めるものです。Gmailでの扱いは、Googleのプライバシーポリシーに従います。</li>
+<li><strong>渡した先での守り方:</strong> Supabase、Anthropic、Google Cloud、Resend、Sentryとは、受け取った情報をRavenのためだけに扱い、安全に守ることを定めた取り決め（データ処理の契約）があります。このポリシーと同じか、それ以上の水準で情報を守ることを求めるものです。</li>
 </ul>
 <h2 id="s5">5. 国の外での扱いと、安全のためにしていること</h2>
 <p>データベースは日本（東京）に置いています。4の相手は外国の会社やサービスなので、情報はアメリカ、シンガポール、ドイツなどの外国でも扱われます。Supabaseは、動作の記録をEUに保存し、サポートなどのために外国から情報を見ることがあります。</p>
