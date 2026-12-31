@@ -30,8 +30,9 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <p class="date">施行日: <mark data-fill="date">施行日</mark></p>
 <nav><a href="index.html" lang="ja" aria-current="page">日本語</a><a href="ko.html" lang="ko">한국어</a><a href="zh-hant.html" lang="zh-Hant">繁體中文</a><a href="es.html" lang="es">Español</a></nav></div></header>
 <main class="in">
+<p><strong>お知らせ（2026年12月31日）:</strong> 2027年1月11日から、データベースのバックアップを週に1回作り、暗号化してGitHubに置きます。置くのは14日間です。また、追加した英単語に発音記号を付けるときにも、英語の辞書（Free Dictionary API）を使うようにしました。くわしくは4と6に書きました。</p>
 <h2 id="s1">1. このポリシーについて</h2>
-<p><mark data-fill="name">運営者の名前</mark>（以下「運営者」）が提供するアプリ「Raven」と、Chrome拡張機能「Raven」で、利用者の情報をどう扱うかを書いたものです。</p>
+<p><mark data-fill="name">運営者の名前</mark>（以下「運営者」）が提供するアプリ「Raven」と、Chrome拡張機能「Raven」（新しい名前は「Raven 補助ツール」）で、利用者の情報をどう扱うかを書いたものです。</p>
 <p>Ravenに広告はありません。広告のために利用者の行動を追いかけるしくみも入れていません。</p>
 <h2 id="s2">2. 集める情報と使いみち</h2>
 <p>ログインしなくても、アプリはサーバーを使います。そのとき、利用者を見分けるためのランダムな番号（利用者番号）を作ります。名前やメールアドレスは要りません。</p>
@@ -72,12 +73,14 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <tr><td data-l="相手">Google（アメリカ、Google Cloud）</td><td data-l="渡すもの">読み上げる例文とその訳</td><td data-l="何のため">音声を作る</td></tr>
 <tr><td data-l="相手">Resend（アメリカのPlus Five Five, Inc.、送信は東京から）</td><td data-l="渡すもの">メールアドレス、確認コード</td><td data-l="何のため">ログインのメールを送る</td></tr>
 <tr><td data-l="相手">Sentry（アメリカのFunctional Software, Inc.、保存先はドイツ）</td><td data-l="渡すもの">エラーの記録</td><td data-l="何のため">不具合を見つける</td></tr>
-<tr><td data-l="相手">Free Dictionary API（dictionaryapi.dev、運営者の国は公表されていません）</td><td data-l="渡すもの">調べる英単語</td><td data-l="何のため">英語の説明を表示する</td></tr>
+<tr><td data-l="相手">Free Dictionary API（dictionaryapi.dev、運営者の国は公表されていません）</td><td data-l="渡すもの">調べる英単語</td><td data-l="何のため">英語の説明を表示する、英単語に発音記号を付ける</td></tr>
 <tr><td data-l="相手">Hugging Face（アメリカ）</td><td data-l="渡すもの">通信に必要な情報だけ</td><td data-l="何のため">日本語の声のファイルをダウンロードする</td></tr>
+<tr><td data-l="相手">GitHub（アメリカのGitHub, Inc.）</td><td data-l="渡すもの">データベースの暗号化したバックアップ（Supabaseに保存している情報の写し）</td><td data-l="何のため">データが壊れたときに元に戻す</td></tr>
 </tbody></table>
 <ul>
 <li><strong>AnthropicとGoogle Cloud:</strong> 情報はRavenのサーバーから送ります。メールアドレスと利用者番号は渡しません。アプリで初めて例文を作る前に、送ってよいかを一度聞きます。許可するまで、アプリからAIに送ることはありません。Anthropicは、受け取った内容をAIの学習に使わないと規約で定めています。</li>
-<li><strong>Free Dictionary API:</strong> 調べる英単語だけを、Ravenのサーバーから送ります。利用者のIPアドレスは渡しません。Ravenの辞書にない英単語を入力したときと、単熟語の英語の説明を開いたときに使います。</li>
+<li><strong>Free Dictionary API:</strong> 調べる英単語だけを、Ravenのサーバーから送ります。利用者のIPアドレスは渡しません。Ravenの辞書にない英単語を入力したとき、発音記号のない英単語を追加したとき（拡張機能で追加したものも含みます）、単熟語の英語の説明を開いたときに使います。</li>
+<li><strong>GitHub:</strong> バックアップはGitHubのサーバーで作り、暗号化してから保存します。開くための鍵は運営者が管理します。</li>
 <li><strong>渡した先での守り方:</strong> Supabase、Anthropic、Google Cloud、Resend、Sentryとは、受け取った情報をRavenのためだけに扱い、安全に守ることを定めた取り決め（データ処理の契約）があります。このポリシーと同じか、それ以上の水準で情報を守ることを求めるものです。</li>
 </ul>
 <h2 id="s5">5. 国の外での扱いと、安全のためにしていること</h2>
@@ -95,9 +98,10 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <p>削除しても、次のものは残ります。</p>
 <ul>
 <li><strong>読み上げの音声:</strong> 文ごとに1つ作り、利用者全員で使い回します。だれの文かは記録していません。</li>
-<li><strong>辞書にない単熟語の意味:</strong> AIが付けた意味、品詞、発音記号を単熟語ごとに1つ保存し、利用者全員で使い回します。だれが追加したかは記録していません。利用者が自分で入力した意味は含みません。</li>
+<li><strong>辞書にない単熟語の意味:</strong> AIが付けた意味と品詞、AIか英語の辞書による発音記号を単熟語ごとに1つ保存し、利用者全員で使い回します。だれが追加したかは記録していません。利用者が自分で入力した意味は含みません。</li>
 <li><strong>初めて使うときの進みぐあい、語彙力診断の結果、エラーの記録:</strong> 利用者番号と結び付いていないため、選んで消せません。エラーの記録は30日で消えます。</li>
-<li><strong>サーバーの動作の記録とバックアップ:</strong> 運営者が見られるものは、7日以内に消えます。</li>
+<li><strong>サーバーの動作の記録:</strong> 運営者が見られるものは、7日以内に消えます。</li>
+<li><strong>バックアップ:</strong> 暗号化した写しに残っている分は、14日以内に消えます。</li>
 <li><strong>4の相手に残る記録:</strong> それぞれの会社の決まりで消えます。Anthropicは、受け取った内容を、規約違反の調査や法律で必要なときを除いて30日以内に消すとしています。</li>
 <li><strong>アプリを初めて開いた日時:</strong> サーバーではなく、端末の中に残ります。くわしくは7に書いています。</li>
 </ul>

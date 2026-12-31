@@ -30,8 +30,9 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <p class="date">生效日：<mark data-fill="date">生效日</mark></p>
 <nav><a href="index.html" lang="ja">日本語</a><a href="ko.html" lang="ko">한국어</a><a href="zh-hant.html" lang="zh-Hant" aria-current="page">繁體中文</a><a href="es.html" lang="es">Español</a></nav></div></header>
 <main class="in">
+<p><strong>公告（2026 年 12 月 31 日）：</strong> 自 2027 年 1 月 11 日起，每週製作一次資料庫備份，加密後存放於 GitHub 14 天。此外，為新增的英文單字加上音標時，也會使用英文辭典（Free Dictionary API）。詳情請見第 4 節與第 6 節。</p>
 <h2 id="s1">1. 關於本政策</h2>
-<p>本政策說明 <mark data-fill="name">營運者姓名</mark>（以下稱「營運者」）提供的 App「Raven」與 Chrome 擴充功能「Raven」如何處理使用者的資料。</p>
+<p>本政策說明 <mark data-fill="name">營運者姓名</mark>（以下稱「營運者」）提供的 App「Raven」與 Chrome 擴充功能「Raven」（新名稱為「Raven 輔助工具」）如何處理使用者的資料。</p>
 <p>Raven 沒有廣告，也沒有為了廣告而追蹤使用者行為的機制。</p>
 <h2 id="s2">2. 蒐集的資料與用途</h2>
 <p>即使沒有登入，App 也會使用伺服器。這時會建立一組用來區分使用者的隨機編號（使用者編號），不需要姓名或電子郵件地址。</p>
@@ -72,12 +73,14 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <tr><td data-l="對象">Google（美國，Google Cloud）</td><td data-l="提供的內容">要朗讀的例句與翻譯</td><td data-l="目的">製作語音</td></tr>
 <tr><td data-l="對象">Resend（美國的 Plus Five Five, Inc.，由東京寄出）</td><td data-l="提供的內容">電子郵件地址、驗證碼</td><td data-l="目的">寄送登入郵件</td></tr>
 <tr><td data-l="對象">Sentry（美國的 Functional Software, Inc.，儲存於德國）</td><td data-l="提供的內容">錯誤紀錄</td><td data-l="目的">找出問題</td></tr>
-<tr><td data-l="對象">Free Dictionary API（dictionaryapi.dev，未公開營運者所在國家）</td><td data-l="提供的內容">要查詢的英文單字</td><td data-l="目的">顯示英文說明</td></tr>
+<tr><td data-l="對象">Free Dictionary API（dictionaryapi.dev，未公開營運者所在國家）</td><td data-l="提供的內容">要查詢的英文單字</td><td data-l="目的">顯示英文說明、為英文單字加上音標</td></tr>
 <tr><td data-l="對象">Hugging Face（美國）</td><td data-l="提供的內容">僅通訊所需的資料</td><td data-l="目的">下載日文語音檔案</td></tr>
+<tr><td data-l="對象">GitHub（美國的 GitHub, Inc.）</td><td data-l="提供的內容">加密後的資料庫備份（Supabase 所儲存資料的副本）</td><td data-l="目的">資料損壞時復原</td></tr>
 </tbody></table>
 <ul>
 <li><strong>Anthropic 與 Google Cloud：</strong> 資料由 Raven 的伺服器傳送，不會提供電子郵件地址與使用者編號。第一次在 App 中製作例句前，會詢問一次是否可以傳送。在你允許之前，App 不會傳送給 AI。Anthropic 的條款規定，不會將收到的內容用於訓練 AI。</li>
-<li><strong>Free Dictionary API：</strong> 只從 Raven 的伺服器傳送要查詢的英文單字，不會提供使用者的 IP 位址。用於輸入 Raven 辭典沒有的英文單字時，以及開啟單字、片語的英文說明時。</li>
+<li><strong>Free Dictionary API：</strong> 只從 Raven 的伺服器傳送要查詢的英文單字，不會提供使用者的 IP 位址。用於輸入 Raven 辭典沒有的英文單字時、新增沒有音標的英文單字時（包括從擴充功能新增的），以及開啟單字、片語的英文說明時。</li>
+<li><strong>GitHub：</strong> 備份在 GitHub 的伺服器上製作，加密後才儲存。開啟所需的金鑰由營運者管理。</li>
 <li><strong>對方如何保護資料：</strong> 我們與 Supabase、Anthropic、Google Cloud、Resend、Sentry 之間訂有資料處理契約，規定只能為了 Raven 處理收到的資料，並妥善保護。契約要求的保護水準與本政策相同或更高。</li>
 </ul>
 <h2 id="s5">5. 在國外的處理與安全措施</h2>
@@ -95,9 +98,10 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <p>即使刪除，下列資料仍會保留。</p>
 <ul>
 <li><strong>朗讀語音：</strong> 每個句子製作一份，由所有使用者共用。不會記錄是誰的句子。</li>
-<li><strong>辭典沒有的單字、片語的意思：</strong> AI 加上的意思、詞性、音標，每個單字或片語儲存一份，由所有使用者共用。不會記錄是誰新增的，也不包含使用者自己輸入的意思。</li>
+<li><strong>辭典沒有的單字、片語的意思：</strong> AI 加上的意思與詞性，以及來自 AI 或英文辭典的音標，每個單字或片語儲存一份，由所有使用者共用。不會記錄是誰新增的，也不包含使用者自己輸入的意思。</li>
 <li><strong>初次使用的進度、字彙力診斷的結果、錯誤紀錄：</strong> 因為沒有與使用者編號連結，無法挑出來刪除。錯誤紀錄會在 30 天後刪除。</li>
-<li><strong>伺服器的運作紀錄與備份：</strong> 營運者能查看的部分會在 7 天內刪除。</li>
+<li><strong>伺服器的運作紀錄：</strong> 營運者能查看的部分會在 7 天內刪除。</li>
+<li><strong>備份：</strong> 留在加密副本中的資料會在 14 天內刪除。</li>
 <li><strong>第 4 節的對象保留的紀錄：</strong> 依各公司的規定刪除。Anthropic 表示，除了調查違反條款的情形或法律要求之外，會在 30 天內刪除收到的內容。</li>
 <li><strong>第一次開啟 App 的日期時間：</strong> 不在伺服器上，而是保留在裝置中。詳見第 7 節。</li>
 </ul>

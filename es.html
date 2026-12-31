@@ -30,8 +30,9 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <p class="date">En vigor desde: <mark data-fill="date">fecha</mark></p>
 <nav><a href="index.html" lang="ja">日本語</a><a href="ko.html" lang="ko">한국어</a><a href="zh-hant.html" lang="zh-Hant">繁體中文</a><a href="es.html" lang="es" aria-current="page">Español</a></nav></div></header>
 <main class="in">
+<p><strong>Aviso (31 de diciembre de 2026):</strong> desde el 11 de enero de 2027, haremos una copia de seguridad de la base de datos una vez por semana y la guardaremos cifrada en GitHub durante 14 días. Además, ahora también usamos un diccionario de inglés (Free Dictionary API) para poner la pronunciación a las palabras en inglés que agregas. Los detalles están en las secciones 4 y 6.</p>
 <h2 id="s1">1. Sobre esta política</h2>
-<p>Esta política explica cómo se tratan tus datos en la app Raven y en la extensión de Chrome Raven, que ofrece <mark data-fill="name">nombre del responsable</mark> (en adelante, «el responsable»).</p>
+<p>Esta política explica cómo se tratan tus datos en la app Raven y en la extensión de Chrome Raven (su nuevo nombre es «Complemento de Raven»), que ofrece <mark data-fill="name">nombre del responsable</mark> (en adelante, «el responsable»).</p>
 <p>Raven no tiene anuncios ni ningún mecanismo que siga lo que haces con fines publicitarios.</p>
 <h2 id="s2">2. Qué datos recopilamos y para qué</h2>
 <p>La app usa un servidor aunque no inicies sesión. En ese momento se crea un número aleatorio que sirve para distinguirte (número de usuario). No hace falta tu nombre ni tu correo.</p>
@@ -72,12 +73,14 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <tr><td data-l="Quién">Google (Estados Unidos, Google Cloud)</td><td data-l="Qué recibe">Las oraciones que se leen en voz alta y su traducción</td><td data-l="Para qué">Crear el audio</td></tr>
 <tr><td data-l="Quién">Resend (Plus Five Five, Inc., Estados Unidos; envío desde Tokio)</td><td data-l="Qué recibe">Correo electrónico y código de verificación</td><td data-l="Para qué">Enviar el correo de inicio de sesión</td></tr>
 <tr><td data-l="Quién">Sentry (Functional Software, Inc., Estados Unidos; se guarda en Alemania)</td><td data-l="Qué recibe">Registros de errores</td><td data-l="Para qué">Encontrar fallos</td></tr>
-<tr><td data-l="Quién">Free Dictionary API (dictionaryapi.dev; no publica el país de quien lo ofrece)</td><td data-l="Qué recibe">La palabra en inglés que se busca</td><td data-l="Para qué">Mostrar la explicación en inglés</td></tr>
+<tr><td data-l="Quién">Free Dictionary API (dictionaryapi.dev; no publica el país de quien lo ofrece)</td><td data-l="Qué recibe">La palabra en inglés que se busca</td><td data-l="Para qué">Mostrar la explicación en inglés y poner la pronunciación a las palabras</td></tr>
 <tr><td data-l="Quién">Hugging Face (Estados Unidos)</td><td data-l="Qué recibe">Solo lo necesario para la comunicación</td><td data-l="Para qué">Descargar los archivos de la voz en japonés</td></tr>
+<tr><td data-l="Quién">GitHub (GitHub, Inc., Estados Unidos)</td><td data-l="Qué recibe">Copia de seguridad cifrada de la base de datos (copia de lo que se guarda en Supabase)</td><td data-l="Para qué">Recuperar los datos si se dañan</td></tr>
 </tbody></table>
 <ul>
 <li><strong>Anthropic y Google Cloud:</strong> los datos salen del servidor de Raven, sin tu correo ni tu número de usuario. Antes de crear oraciones por primera vez, la app te pregunta una vez si puede enviarlos. Hasta que lo permitas, la app no envía nada a la IA. Según sus condiciones, Anthropic no usa lo que recibe para entrenar su IA.</li>
-<li><strong>Free Dictionary API:</strong> solo se envía, desde el servidor de Raven, la palabra en inglés que se busca, sin tu dirección IP. Se usa cuando escribes una palabra que no está en el diccionario de Raven y cuando abres la explicación en inglés.</li>
+<li><strong>Free Dictionary API:</strong> solo se envía, desde el servidor de Raven, la palabra en inglés que se busca, sin tu dirección IP. Se usa cuando escribes una palabra que no está en el diccionario de Raven, cuando agregas una palabra en inglés sin pronunciación (también desde la extensión) y cuando abres la explicación en inglés.</li>
+<li><strong>GitHub:</strong> la copia se crea en los servidores de GitHub y se cifra antes de guardarla. La clave para abrirla la gestiona el responsable.</li>
 <li><strong>Cómo protegen los datos:</strong> con Supabase, Anthropic, Google Cloud, Resend y Sentry hay un contrato de tratamiento de datos que les obliga a tratar lo que reciben solo para Raven y a protegerlo, con un nivel igual o superior al de esta política.</li>
 </ul>
 <h2 id="s5">5. Tratamiento en otros países y seguridad</h2>
@@ -95,9 +98,10 @@ a:focus-visible{outline:2px solid;outline-offset:3px}
 <p>Aunque elimines la cuenta, queda lo siguiente.</p>
 <ul>
 <li><strong>Audio de las oraciones:</strong> se crea uno por oración y lo comparten todos los usuarios. No se registra de quién es la oración.</li>
-<li><strong>Significados que no están en el diccionario:</strong> se guarda uno por palabra o frase, con el significado, la categoría y la pronunciación que puso la IA, y lo comparten todos los usuarios. No se registra quién la agregó. No incluye los significados que escribes tú.</li>
+<li><strong>Significados que no están en el diccionario:</strong> se guarda uno por palabra o frase, con el significado y la categoría que puso la IA y la pronunciación de la IA o del diccionario de inglés, y lo comparten todos los usuarios. No se registra quién la agregó. No incluye los significados que escribes tú.</li>
 <li><strong>Avance en el primer uso, resultado de la prueba de vocabulario y registros de errores:</strong> no están vinculados con tu número de usuario, así que no se pueden buscar para borrarlos. Los registros de errores se borran a los 30 días.</li>
-<li><strong>Registros de funcionamiento y copias de seguridad del servidor:</strong> los que puede ver el responsable se borran en un plazo de 7 días.</li>
+<li><strong>Registros de funcionamiento del servidor:</strong> los que puede ver el responsable se borran en un plazo de 7 días.</li>
+<li><strong>Copias de seguridad:</strong> lo que quede en las copias cifradas se borra en un plazo de 14 días.</li>
 <li><strong>Registros de quienes figuran en la sección 4:</strong> se borran según las reglas de cada empresa. Anthropic indica que borra lo que recibe en un plazo de 30 días, salvo para investigar infracciones de sus condiciones o por obligación legal.</li>
 <li><strong>Fecha y hora en que abriste la app por primera vez:</strong> queda en tu dispositivo, no en el servidor. Se explica en la sección 7.</li>
 </ul>
